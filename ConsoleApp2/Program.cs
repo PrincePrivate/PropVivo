@@ -1,18 +1,18 @@
-﻿
-using CSharpBasics.Attendance;
-using CSharpBasics.Loops;
-using CSharpBasics.Arrays;
-using CSharpBasics.UserInput;
+using CSharpBasics.Demos;
 
-Console.WriteLine("===== C# BASICS =====\n");
+Console.WriteLine("===== C# BASICS =====");
 
-AttendanceDemo.Run();
+var demos = new IDemo[]
+{
+    new AttendanceDemo(),
+    new LoopDemo(),
+    new ArrayDemo(),
+    new UserInputDemo()
+};
 
-LoopDemo.Run();
-
-ArrayDemo.Run();
-
-UserInputDemo.Run();
+foreach (var demo in demos)
+{
+    demo.Run();
+}
 
 Console.WriteLine("\n===== PROGRAM COMPLETED =====");
- 
