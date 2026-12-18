@@ -1,18 +1,30 @@
 using CSharpBasics.Demos;
 
-Console.WriteLine("===== C# BASICS =====");
-
-var demos = new IDemo[]
+if (args.Length == 0)
 {
-    new AttendanceDemo(),
-    new LoopDemo(),
-    new ArrayDemo(),
-    new UserInputDemo()
-};
-
-foreach (var demo in demos)
-{
-    demo.Run();
+    Console.WriteLine("Choose one demo to run:");
+    Console.WriteLine("  attendance  - attendance and if/else");
+    Console.WriteLine("  loops       - for and while loops");
+    Console.WriteLine("  arrays      - arrays and foreach");
+    Console.WriteLine("  input       - reading and validating user input");
+    Console.WriteLine("\nExample: dotnet run --project ConsoleApp2.csproj -- attendance");
+    return;
 }
 
-Console.WriteLine("\n===== PROGRAM COMPLETED =====");
+IDemo? demo = args[0].Trim().ToLowerInvariant() switch
+{
+    "attendance" => new AttendanceDemo(),
+    "loops" or "loop" => new LoopDemo(),
+    "arrays" or "array" => new ArrayDemo(),
+    "input" or "user-input" => new UserInputDemo(),
+    _ => null
+};
+
+if (demo is null)
+{
+    Console.Error.WriteLine($"Unknown demo: '{args[0]}'. Run without an argument to see available demos.");
+    Environment.ExitCode = 1;
+    return;
+}
+
+demo.Run();
