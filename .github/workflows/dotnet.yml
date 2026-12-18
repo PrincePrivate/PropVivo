@@ -24,3 +24,11 @@ jobs:
 
       - name: Build console project
         run: dotnet build ConsoleApp2/ConsoleApp2.csproj --configuration Release
+
+      - name: Run each demo independently
+        shell: bash
+        run: |
+          dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- attendance
+          dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- loops
+          dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- arrays
+          printf "Prince\\n2005\\n" | dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- input
