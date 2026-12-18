@@ -2,10 +2,15 @@
 
 This repository currently contains a C#/.NET console learning project.
 
-## Project
+## C# Basics
 
-See [ConsoleApp2](./ConsoleApp2/README.md) for setup, project structure, and commands to run the individual C# demos.
+See [ConsoleApp2](./ConsoleApp2/README.md) for setup and commands to run each demo separately.
 
-## Requirements
+Run an individual demo from the repository root:
 
-- .NET 10 SDK
+```bash
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- attendance
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- loops
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- arrays
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- input
+```
