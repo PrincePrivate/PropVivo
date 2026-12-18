@@ -1,62 +1,50 @@
 # C# Basics Console Demos
 
-A small .NET console application with independent demonstrations of core C# concepts.
+Small .NET console project with each C# topic implemented in its own class file. Select exactly one demo each time you run the application.
 
 ## Requirements
 
 - .NET 10 SDK
 
-Check your installation:
+Verify the SDK:
 
 ```bash
 dotnet --version
 ```
 
-## Run the complete application
-
-From this directory:
-
-```bash
-dotnet run --project ConsoleApp2.csproj
-```
-
-The entry point is `Program.cs`. Each concept lives in its own class under `Demos/` and implements `IDemo`.
+Run commands from the `ConsoleApp2` directory.
 
 ## Run one demo at a time
 
-The demos are designed to run individually. To run a single demo, temporarily edit the `demos` array in `Program.cs` to include only the class you want.
-
-Examples:
-
-```csharp
-var demos = new IDemo[] { new AttendanceDemo() };
+```bash
+dotnet run -- attendance
+dotnet run -- loops
+dotnet run -- arrays
+dotnet run -- input
 ```
 
-```csharp
-var demos = new IDemo[] { new LoopDemo() };
-```
-
-```csharp
-var demos = new IDemo[] { new ArrayDemo() };
-```
-
-```csharp
-var demos = new IDemo[] { new UserInputDemo() };
-```
-
-Then run:
+Or, from the repository root:
 
 ```bash
-dotnet run --project ConsoleApp2.csproj
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- attendance
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- loops
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- arrays
+dotnet run --project ConsoleApp2/ConsoleApp2.csproj -- input
 ```
 
-## Build without running
+Each command invokes only the selected demo. Running without an argument displays the available choices:
 
 ```bash
-dotnet build ConsoleApp2.csproj
+dotnet run
 ```
 
-## Structure
+## Build
+
+```bash
+dotnet build
+```
+
+## Project structure
 
 ```text
 ConsoleApp2/
@@ -70,3 +58,7 @@ ConsoleApp2/
     ├── ArrayDemo.cs
     └── UserInputDemo.cs
 ```
+
+- `Program.cs`: command-line selection and application entry point.
+- `Demos/IDemo.cs`: common contract for each demo.
+- Each demo class has its own `Run()` method and focuses on one concept.
