@@ -41,12 +41,13 @@ int attendence = 78;
 //}
 
 
-Console.WriteLine("enter ur name");
-string? name = Console.ReadLine();
+//Console.WriteLine("enter ur name");
+//string? name = Console.ReadLine();
 
-Console.Write("enter Ur birthday year ");
-int.TryParse(Console.ReadLine(), out int birthyear );
+//Console.Write("enter Ur birthday year ");
+//int.TryParse(Console.ReadLine(), out int birthyear );
 
-// string interpolation
+//// string interpolation
 
-Console.WriteLine($"Hi {name} , you are roughly {2026 - birthyear} years old");
+//Console.WriteLine($"Hi {name} , you are roughly {2026 - birthyear} years old");
+
