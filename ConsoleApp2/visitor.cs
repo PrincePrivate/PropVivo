@@ -1,69 +1,147 @@
-// GITHUB CODE
 
 using System;
 
-namespace visitorapp
+class Program
 {
-    internal class Program
+    static void Main()
     {
-        static void Main(string[] args)
+        Console.Write("Enter number of visitors: ");
+        int n;
+
+        while (!int.TryParse(Console.ReadLine(), out n) || n <= 0)
         {
-            bool isRunning = true;
+            Console.Write("Invalid input! Enter a valid number: ");
+        }
 
-            while (isRunning)
+        string[,] visitors = new string[n, 0];
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine("Visitorss" + (i + 1));
+
+            Console.Write("enter FirSt name: ");
+            visitors[i, 0] = Console.ReadLine() ?? "";
+
+            bool validName = true;
+
+            for (int j = 0; j < visitors[i, 0].Length; j++)
             {
-                Console.Clear();
+                if (!char.IsLetter(visitors[i, 0][j]) && visitors[i, 0][j] != ' ')
+                    validName = false;
+            }
 
-                Console.WriteLine("========================================");
-                Console.WriteLine("       SOCIETY VISITOR MANAGEMENT");
-                Console.WriteLine("========================================");
+            while (visitors[i, 0] == "" || validName==false)
+            {
+                Console.Write("Invalid name, Eter letters only: ");
+                visitors[i, 0] = Console.ReadLine() ?? "";
+                validName = true;
 
-                Console.WriteLine("\nWelcome to Visitor Management System!");
-
-                Console.WriteLine("\n1. Register Visitor");
-                Console.WriteLine("2. Check Out Visitor");
-                Console.WriteLine("3. View All Visitors");
-                Console.WriteLine("4. Search Visitor");
-                Console.WriteLine("5. Exit");
-
-                Console.Write("\nEnter your choice: ");
-
-                string? input = Console.ReadLine();
-
-                switch (input)
+                for (int j = 0; j < visitors[i, 0].Length; j++)
                 {
-                    case "1":
-                        Console.WriteLine("\nRegister Visitor Selected");
-                        break;
-
-                    case "2":
-                        Console.WriteLine("\nCheck Out Visitor Selected");
-                        break;
-
-                    case "3":
-                        Console.WriteLine("\nView All Visitors Selected");
-                        break;
-
-                    case "4":
-                        Console.WriteLine("\nSearch Visitor Selected");
-                        break;
-
-                    case "5":
-                        isRunning = false;
-                        Console.WriteLine("\nThank you for using our system!");
-                        break;
-
-                    default:
-                        Console.WriteLine("\nInvalid choice! Please try again.");
-                        break;
-                }
-
-                if (isRunning)
-                {
-                    Console.WriteLine("\nPress any key to continue...");
-                    Console.ReadKey();
+                    if (!char.IsLetter(visitors[i, 0][j]) && visitors[i, 0][j] != ' ')
+                        validName = false;
                 }
             }
+
+            Console.Write("enter last nam,e: ");
+            visitors[i, 1] = Console.ReadLine() ?? "";
+
+            validName = true;
+
+            for (int j = 0; j < visitors[i, 1].Length; j++)
+            {
+                if (!char.IsLetter(visitors[i, 1][j]) && visitors[i, 1][j] != ' ')
+                    validName = false;
+            }
+
+            while (visitors[i, 1] == "" || !validName)
+            {
+                Console.Write("Invalid name! Enter letters only: ");
+                visitors[i, 1] = Console.ReadLine() ?? "";
+                validName = true;
+
+                for (int j = 0; j < visitors[i, 1].Length; j++)
+                {
+                    if (!char.IsLetter(visitors[i, 1][j]) && visitors[i, 1][j] != ' ')
+                        validName = false;
+                }
+            }
+
+            Console.Write("Enter Age: ");
+            int age;
+
+            while (!int.TryParse(Console.ReadLine(), out age) || age <= 0)
+            {
+                Console.Write("Invalid age! Enter numbers only: ");
+            }
+
+            visitors[i, 2] = age.ToString();
+
+            Console.Write("Enter Purpose of Visit: ");
+            visitors[i, 3] = Console.ReadLine() ?? "";
+
+            while (visitors[i, 3].Trim() == "")
+            {
+                Console.Write("Purpose is empty. Enter again: ");
+                visitors[i, 3] = Console.ReadLine() ?? "";
+            }
+
+            Console.Write("Enter Number of Persons Visiting: ");
+            int persons;
+
+            while (!int.TryParse(Console.ReadLine(), out persons) || persons <= 0)
+            {
+                Console.Write("Invalid input! Enter numbers only: ");
+            }
+
+            visitors[i, 4] = persons.ToString();
+
+            Console.Write("Enter Owners Unit Number: ");
+            visitors[i, 5] = Console.ReadLine() ?? "";
+
+            while (visitors[i, 5].Trim() == "")
+            {
+                Console.Write("Unit number cannot be empty. Enter again: ");
+                visitors[i, 5] = Console.ReadLine() ?? "";
+            }
+
+            visitors[i, 6] = DateTime.Now.ToString();
+
+            Console.Write("Has the visitor exited? (yes/no): ");
+            string exit = (Console.ReadLine() ?? "").Trim().ToLower();
+
+            while (exit != "yes" && exit != "no")
+            {
+                Console.Write("Invalid input! Enter yes or no: ");
+                exit = (Console.ReadLine() ?? "").Trim().ToLower();
+            }
+
+            if (exit == "yes")
+            {
+                visitors[i, 7] = DateTime.Now.ToString();
+                visitors[i, 8] = "Out";
+            }
+            else
+            {
+                visitors[i, 7] = "-";
+                visitors[i, 8] = "In";
+            }
+        }
+
+        Console.WriteLine("\nVisitor Records");
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine("\nVisitor " + (i + 1));
+            Console.WriteLine("First Name: " + visitors[i, 0]);
+            Console.WriteLine("Last Name: " + visitors[i, 1]);
+            Console.WriteLine("Age: " + visitors[i, 2]);
+            Console.WriteLine("Purpose: " + visitors[i, 3]);
+            Console.WriteLine("Persons Visiting: " + visitors[i, 4]);
+            Console.WriteLine("Owner's Unit: " + visitors[i, 5]);
+            Console.WriteLine("In Time: " + visitors[i, 6]);
+            Console.WriteLine("Out Time: " + visitors[i, 7]);
+            Console.WriteLine("Status: " + visitors[i, 8]);
         }
     }
 }
