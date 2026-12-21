@@ -13,7 +13,7 @@ class Program
             Console.Write("Invalid input! Enter a valid number: ");
         }
 
-        string[,] visitors = new string[n, 0];
+        string[,] visitors = new string[n, 9];
 
         for (int i = 0; i < n; i++)
         {
