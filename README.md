@@ -23,12 +23,12 @@ See [VisitorProgram](./VisitorProgram/README.md) for details:
 dotnet run --project VisitorProgram/VisitorProgram.csproj
 ```
 
-### 3. Battle Arena (`BattleArena`)
+### 3. Battle Arena (`day 5/BattleArena`)
 
 OOP inheritance, polymorphism, and interface demo:
 
 ```bash
-dotnet run --project BattleArena/BattleArena.csproj
+dotnet run --project "day 5/BattleArena/BattleArena.csproj"
 ```
 
 ### 4. Notes & Exercises
