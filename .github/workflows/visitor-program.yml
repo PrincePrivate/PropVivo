@@ -1,0 +1,25 @@
+name: Visitor Program build
+
+on:
+  push:
+    branches:
+      - feature/visitor-program
+  workflow_dispatch:
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build visitor program
+        run: dotnet build VisitorProgram/VisitorProgram.csproj --configuration Release
+
+      - name: Smoke test menu and exit
+        run: printf "5\n" | dotnet run --project VisitorProgram/VisitorProgram.csproj --configuration Release --no-build
