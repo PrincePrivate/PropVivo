@@ -23,15 +23,8 @@ See [VisitorProgram](./VisitorProgram/README.md) for details:
 dotnet run --project VisitorProgram/VisitorProgram.csproj
 ```
 
-### 3. Battle Arena (`day 5/BattleArena`)
-
-OOP inheritance, polymorphism, and interface demo:
-
-```bash
-dotnet run --project "day 5/BattleArena/BattleArena.csproj"
-```
-
-### 4. Notes & Exercises
+### 3. Notes & Exercises
 
 - [Day 3](./Day%203/) — C# basics notes and initial visitor script
 - [day 4](./day%204/) — OOP and array practice scripts
+- [day 5](./day%205/) — OOP inheritance, polymorphism, and interface practice scripts (`Character`, `Warrior`, `Mage`, `Dragon`, `IFlyable`)

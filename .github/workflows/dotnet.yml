@@ -32,19 +32,3 @@ jobs:
           dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- loops
           dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- arrays
           printf "Prince\n2005\n" | dotnet run --project ConsoleApp2/ConsoleApp2.csproj --configuration Release --no-build -- input
-
-  battle-arena:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up .NET 11
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 11.0.x
-
-      - name: Build and run BattleArena
-        run: |
-          dotnet build "day 5/BattleArena/BattleArena.csproj" --configuration Release
-          dotnet run --project "day 5/BattleArena/BattleArena.csproj" --configuration Release --no-build
