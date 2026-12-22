@@ -3,7 +3,11 @@ name: Visitor Program build
 on:
   push:
     branches:
+      - main
       - feature/visitor-program
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -22,4 +26,4 @@ jobs:
         run: dotnet build VisitorProgram/VisitorProgram.csproj --configuration Release
 
       - name: Smoke test menu and exit
-        run: printf "5\n" | dotnet run --project VisitorProgram/VisitorProgram.csproj --configuration Release --no-build
+        run: printf "4\n" | dotnet run --project VisitorProgram/VisitorProgram.csproj --configuration Release --no-build

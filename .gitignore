@@ -1,4 +1,5 @@
 .vs/
+**/.vs/
 .vscode/
 bin/
 obj/
@@ -6,3 +7,4 @@ obj/
 **/obj/
 *.user
 *.suo
+*.wsuo
