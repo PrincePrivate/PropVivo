@@ -2,8 +2,8 @@
 using System;
 using System.Collections.Generic;
 
-Character hero1 = new Character("Kishan");
-Character hero2 = new Character("Omkar");
+Character hero1 = new Character("Prince");
+Character hero2 = new Character("Kishan");
 
 Console.WriteLine($"{hero1.Name} - HP: {hero1.Health}");
 Console.WriteLine($"{hero2.Name} - HP: {hero2.Health}");
