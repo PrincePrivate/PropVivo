@@ -7,6 +7,8 @@ class Program
     {
         try
         {
+            List<T> names = new List<T> {"Alice" , "bob"} ;
+
             Console.Write("Enter a number to divide 100 by: ");
             string input = Console.ReadLine();
             int divisor = int.Parse(input); // Can throw FormatException or OverflowException
